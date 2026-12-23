@@ -85,22 +85,22 @@ PlateIQ
 <button class="meal" type="button" data-meal="breakfast" data-kcal="414" aria-pressed="true">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="20" stroke="#38383c" stroke-width="2.5"/><circle class="mini" cx="22" cy="22" r="20" stroke="#c6ff3a" stroke-width="2.5" pathLength="100" stroke-dasharray="14.8 100" transform="rotate(-90 22 22)"/><path transform="translate(13 13) scale(.75)" d="M3 18h18M5 18a7 7 0 0 1 14 0M12 4v3M5.5 7.5l2 2M18.5 7.5l-2 2" stroke="#ababaf" stroke-width="2"/></svg>
 <span class="meal-text"><b>Breakfast</b>Oats, whey</span>
-<span class="meal-kcal">414</span>
+<span class="meal-kcal">414<span class="sr-only"> kcal</span></span>
 </button>
 <button class="meal" type="button" data-meal="lunch" data-kcal="610" aria-pressed="true">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="20" stroke="#38383c" stroke-width="2.5"/><circle class="mini" cx="22" cy="22" r="20" stroke="#c6ff3a" stroke-width="2.5" pathLength="100" stroke-dasharray="21.8 100" transform="rotate(-90 22 22)"/><path transform="translate(13 13) scale(.75)" d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" stroke="#ababaf" stroke-width="2"/></svg>
 <span class="meal-text"><b>Lunch</b>Chicken, rice</span>
-<span class="meal-kcal">610</span>
+<span class="meal-kcal">610<span class="sr-only"> kcal</span></span>
 </button>
 <button class="meal" type="button" data-meal="snack" data-kcal="268" aria-pressed="true">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="20" stroke="#38383c" stroke-width="2.5"/><circle class="mini" cx="22" cy="22" r="20" stroke="#c6ff3a" stroke-width="2.5" pathLength="100" stroke-dasharray="9.6 100" transform="rotate(-90 22 22)"/><path transform="translate(13 13) scale(.75)" d="M5 19c4-9 9-13 16-14-1 7-5 12-14 16M5 19c2-2 5-3 8-3" stroke="#ababaf" stroke-width="2"/></svg>
 <span class="meal-text"><b>Snack</b>Yogurt, banana</span>
-<span class="meal-kcal">268</span>
+<span class="meal-kcal">268<span class="sr-only"> kcal</span></span>
 </button>
 <button class="meal" type="button" data-meal="dinner" data-kcal="720" aria-pressed="false">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="20" stroke="#38383c" stroke-width="2.5"/><circle class="mini off" cx="22" cy="22" r="20" stroke="#c6ff3a" stroke-width="2.5" pathLength="100" stroke-dasharray="0.0 100" transform="rotate(-90 22 22)"/><path transform="translate(13 13) scale(.75)" d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z" stroke="#ababaf" stroke-width="2"/></svg>
 <span class="meal-text"><b>Dinner</b>Salmon, greens</span>
-<span class="meal-kcal">720</span>
+<span class="meal-kcal">720<span class="sr-only"> kcal</span></span>
 </button>
 </div>
 <p class="hint">Tap a meal to add it or take it off</p>
@@ -132,20 +132,20 @@ PlateIQ
 </fieldset>
 <div class="fields">
 <label class="field">Age
-<input id="age" type="number" inputmode="numeric" autocomplete="off" value="30">
+<input id="age" aria-describedby="result-help" type="number" inputmode="numeric" autocomplete="off" value="30">
 </label>
 <label class="field"><span>Weight, <span id="weight-unit">kg</span></span>
-<input id="weight" type="number" inputmode="decimal" autocomplete="off" step="any" value="75">
+<input id="weight" aria-describedby="result-help" type="number" inputmode="decimal" autocomplete="off" step="any" value="75">
 </label>
 <label id="height-metric" class="field">Height, cm
-<input id="height" type="number" inputmode="numeric" autocomplete="off" value="175">
+<input id="height" aria-describedby="result-help" type="number" inputmode="numeric" autocomplete="off" value="175">
 </label>
 <div id="height-imperial" class="field-pair" hidden>
 <label class="field">Height, ft
-<input id="feet" type="number" inputmode="numeric" autocomplete="off" value="5">
+<input id="feet" aria-describedby="result-help" type="number" inputmode="numeric" autocomplete="off" value="5">
 </label>
 <label class="field">in
-<input id="inch" type="number" inputmode="numeric" autocomplete="off" value="9">
+<input id="inch" aria-describedby="result-help" type="number" inputmode="numeric" autocomplete="off" value="9">
 </label>
 </div>
 <button id="swap-units" class="swap" type="button">Use pounds and feet</button>
@@ -216,7 +216,7 @@ PlateIQ
 </div>
 <div class="charts">
 <div class="card calories" data-reveal>
-<p class="card-label">Average calories</p>
+<h3 class="card-label">Average calories</h3>
 <p class="card-figure" data-count>2,567</p>
 <p class="card-note">Over the last 7 days</p>
 <div class="bars" role="img" aria-label="Bar chart of calories for the last 7 days against a goal of 2,800. Today is at 1,292 so far">
@@ -231,7 +231,7 @@ PlateIQ
 <p class="axis" aria-hidden="true"><span>6 days ago</span><span>Goal 2,800</span><span>Today</span></p>
 </div>
 <div class="card weight" data-reveal>
-<p class="card-label">Weight</p>
+<h3 class="card-label">Weight</h3>
 <p class="card-figure"><span data-count>81.6</span> <small>kg</small></p>
 <p class="card-note">Up 1.1 kg in 3 months</p>
 <svg role="img" aria-label="Line chart of weight rising from 80.5 to 81.6 kg" viewBox="0 0 240 104" fill="none">
@@ -243,7 +243,7 @@ PlateIQ
 </div>
 </div>
 <div class="card macros" data-reveal>
-<p class="card-label">Today’s macros</p>
+<h3 class="card-label">Today’s macros</h3>
 <div class="macro-rings">
 <svg aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke-width="11" stroke-linecap="round">
 <circle cx="100" cy="100" r="92" stroke="#2a2a2d"/>
