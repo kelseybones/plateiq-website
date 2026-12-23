@@ -78,7 +78,8 @@ PlateIQ
 <circle id="arc-snack" class="arc" cx="300" cy="300" r="250" stroke="#c6ff3a" stroke-width="30" stroke-linecap="round" stroke-dasharray="112.3 1570.8" stroke-dashoffset="-593.5" transform="rotate(-90 300 300)"/>
 <circle id="arc-dinner" class="arc off" cx="300" cy="300" r="250" stroke="#c6ff3a" stroke-width="30" stroke-linecap="round" stroke-dasharray="0.0 1570.8" stroke-dashoffset="-743.8" transform="rotate(-90 300 300)"/>
 </svg>
-<div class="ring-text"><output id="kcal-left">1,508</output>kcal left of 2,800</div>
+<div class="ring-text"><p id="kcal-left" class="ring-number">1,508</p>kcal left of 2,800</div>
+<p id="plate-status" class="sr-only" role="status"></p>
 </div>
 <div class="meals" role="group" aria-label="Meals on the plate. Press one to add it or take it off">
 <button class="meal" type="button" data-meal="breakfast" data-kcal="414" aria-pressed="true">
@@ -160,19 +161,18 @@ PlateIQ
 </div>
 </div>
 <div class="result">
-<div aria-live="polite">
-<div id="result-ok">
+<p id="result-status" class="sr-only" role="status"></p>
+<div id="result-ok" data-reveal>
 <p class="result-title">Your day</p>
 <p id="kcal" class="result-kcal">2,750</p>
 <p class="result-why">kcal a day. <span id="why">That’s 10% more than you burn, to help you build.</span></p>
 <dl>
-<div><dt>Protein</dt><dd id="protein">165 g</dd></div>
-<div><dt>Carbs</dt><dd id="carbs">351 g</dd></div>
-<div><dt>Fat</dt><dd id="fat">76 g</dd></div>
+<div><dt>Protein</dt><dd><span id="protein">165</span> g</dd></div>
+<div><dt>Carbs</dt><dd><span id="carbs">351</span> g</dd></div>
+<div><dt>Fat</dt><dd><span id="fat">76</span> g</dd></div>
 </dl>
 </div>
 <p id="result-help" class="result-help" hidden></p>
-</div>
 <div class="small-print">
 <p>These are general estimates for adults, not medical advice. Check with a doctor before changing your diet, especially if you’re pregnant, have a health condition or have had an eating disorder. You can change every target in the app.</p>
 <h3>Sources</h3>
@@ -184,12 +184,12 @@ PlateIQ
 </section>
 
 <section id="logging" class="wrap logging">
-<div class="phones">
+<div class="phones" data-reveal>
 <img src="images/search.webp" width="780" height="1688" loading="lazy" alt="The Log food screen, with a search box, a barcode button and a list of recent foods">
 <img src="images/home.webp" width="780" height="1688" loading="lazy" alt="The Today screen after three meals, showing 1,508 kcal left">
 </div>
 <div class="logging-text">
-<h2>Search it, scan it or just type the calories</h2>
+<h2>Search, scan or just type it</h2>
 <ul class="ways">
 <li>
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ababaf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -215,11 +215,52 @@ PlateIQ
 <p class="lede muted">See protein, carbs and fat against your targets today, then your average calories and weight over weeks and months.</p>
 </div>
 <div class="charts">
-<img src="images/calories.webp" width="704" height="766" loading="lazy" alt="Bar chart of average calories over 7 days against a goal of 2,800">
-<img src="images/weight.webp" width="704" height="650" loading="lazy" alt="Weight chart, 81.6 kg, up 1.1 kg in 3 months">
+<div class="card calories" data-reveal>
+<p class="card-label">Average calories</p>
+<p class="card-figure" data-count>2,567</p>
+<p class="card-note">Over the last 7 days</p>
+<div class="bars" role="img" aria-label="Bar chart of calories for the last 7 days against a goal of 2,800. Today is at 1,292 so far">
+<span style="--kcal:2930"></span>
+<span style="--kcal:2710"></span>
+<span style="--kcal:2490"></span>
+<span style="--kcal:2590"></span>
+<span style="--kcal:2900"></span>
+<span style="--kcal:3060"></span>
+<span style="--kcal:1292"></span>
+</div>
+<p class="axis" aria-hidden="true"><span>6 days ago</span><span>Goal 2,800</span><span>Today</span></p>
+</div>
+<div class="card weight" data-reveal>
+<p class="card-label">Weight</p>
+<p class="card-figure"><span data-count>81.6</span> <small>kg</small></p>
+<p class="card-note">Up 1.1 kg in 3 months</p>
+<svg role="img" aria-label="Line chart of weight rising from 80.5 to 81.6 kg" viewBox="0 0 240 104" fill="none">
+<path d="M0 12h240M0 52h240M0 92h240" stroke="#2a2a2d"/>
+<path class="weight-line" d="M1 86 80 54 160 32 200 25 239 24" stroke="#c6ff3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 100"/>
+</svg>
+<p class="axis" aria-hidden="true"><span>3 months ago</span><span>Today</span></p>
 </div>
 </div>
-<img class="macros" src="images/macros.webp" width="704" height="1426" loading="lazy" alt="Today’s macros as three rings: protein 66%, carbs 50% and fat 22% of the daily goal">
+</div>
+<div class="card macros" data-reveal>
+<p class="card-label">Today’s macros</p>
+<div class="macro-rings">
+<svg aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke-width="11" stroke-linecap="round">
+<circle cx="100" cy="100" r="92" stroke="#2a2a2d"/>
+<circle class="macro-arc" cx="100" cy="100" r="92" stroke="#c6ff3a" pathLength="100" stroke-dasharray="66 100" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="74" stroke="#2a2a2d"/>
+<circle class="macro-arc" cx="100" cy="100" r="74" stroke="#5cd1ff" pathLength="100" stroke-dasharray="50 100" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="56" stroke="#2a2a2d"/>
+<circle class="macro-arc" cx="100" cy="100" r="56" stroke="#ffb547" pathLength="100" stroke-dasharray="22 100" transform="rotate(-90 100 100)"/>
+</svg>
+<p><span class="card-figure" data-count>1,292</span>kcal eaten</p>
+</div>
+<dl>
+<div><dt><i style="background:#c6ff3a"></i>Protein</dt><dd><b>118</b> of 180 g</dd></div>
+<div><dt><i style="background:#5cd1ff"></i>Carbs</dt><dd><b>160</b> of 320 g</dd></div>
+<div><dt><i style="background:#ffb547"></i>Fat</dt><dd><b>20</b> of 90 g</dd></div>
+</dl>
+</div>
 </section>
 
 <section id="questions" class="questions">
