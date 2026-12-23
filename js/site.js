@@ -104,6 +104,13 @@
     return "";
   };
 
+  // Screen readers hear the answer once the person stops typing, not after every key
+  let telling;
+  const tell = (text) => {
+    clearTimeout(telling);
+    telling = setTimeout(() => { byId("result-status").textContent = text; }, 700);
+  };
+
   const drawTargets = () => {
     const age = +value("age");
     const weightLb = metric ? +value("weight") * LB_PER_KG : +value("weight");
@@ -112,12 +119,14 @@
     byId("result-ok").hidden = !!help;
     byId("result-help").hidden = !help;
     byId("result-help").textContent = help;
-    byId("result-status").textContent = help;
+    tell(help);
+    const wrong = !help ? [] : /age/.test(help) ? ["age"] : /weight/.test(help) ? ["weight"] : ["height", "feet", "inch"];
+    for (const id of ["age", "weight", "height", "feet", "inch"]) byId(id).setAttribute("aria-invalid", wrong.includes(id));
     if (help) return;
     const targets = calcTargets({ weightLb, heightCm, age, level: value("activity"), ...picked });
     byId("why").textContent = explain(targets.kcal);
     for (const name of ["kcal", "protein", "carbs", "fat"]) roll(byId(name), targets[name]);
-    byId("result-status").textContent = `${format(targets.kcal)} kcal a day. Protein ${targets.protein} g, carbs ${targets.carbs} g, fat ${targets.fat} g`;
+    tell(`${format(targets.kcal)} kcal a day. Protein ${targets.protein} g, carbs ${targets.carbs} g, fat ${targets.fat} g`);
   };
 
   const swapUnits = () => {
@@ -154,7 +163,7 @@
   byId("swap-units").addEventListener("click", swapUnits);
 
   drawTargets(); // in case the browser kept someone's earlier answers
-  byId("result-status").textContent = "";
+  clearTimeout(telling);
 
   // ---- Opening and scrolling ----
   if (still.matches) return;
