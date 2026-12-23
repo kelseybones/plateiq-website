@@ -2,6 +2,25 @@
 (() => {
   const format = (n) => n.toLocaleString("en-GB");
   const byId = (id) => document.getElementById(id);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Rolls a number from what it shows now to a new value. `delay` and `time` are in milliseconds.
+  const rolling = new WeakMap(); // the frame each number is waiting for
+  const settlesAt = new WeakMap(); // the value each number is heading to
+  const roll = (el, to, { from = parseFloat(el.textContent.replace(",", "")), time = 400, delay = 0, decimals = 0 } = {}) => {
+    cancelAnimationFrame(rolling.get(el));
+    settlesAt.set(el, to);
+    const show = (n) => { el.textContent = decimals ? n.toFixed(decimals) : format(Math.round(n)); };
+    if (still.matches || from === to) return show(to);
+    show(from);
+    const start = performance.now() + delay;
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / time));
+      show(t === 1 ? to : from + (to - from) * (1 - (1 - t) ** 3));
+      if (t < 1) rolling.set(el, requestAnimationFrame(step));
+    };
+    rolling.set(el, requestAnimationFrame(step));
+  };
 
   // ---- Plate: tap a meal to add it or take it off ----
   const DAY_GOAL = 2800;
@@ -25,13 +44,16 @@
       mini.classList.toggle("off", !on);
       eaten += kcal;
     }
-    byId("kcal-left").textContent = format(DAY_GOAL - eaten);
+    return DAY_GOAL - eaten;
   };
 
   for (const meal of meals) {
     meal.addEventListener("click", () => {
       meal.setAttribute("aria-pressed", meal.getAttribute("aria-pressed") !== "true");
-      drawPlate();
+      document.documentElement.classList.add("settled"); // the opening animation is over once someone taps
+      const left = drawPlate();
+      roll(byId("kcal-left"), left);
+      byId("plate-status").textContent = `${format(left)} kcal left`;
     });
   }
 
@@ -90,11 +112,12 @@
     byId("result-ok").hidden = !!help;
     byId("result-help").hidden = !help;
     byId("result-help").textContent = help;
+    byId("result-status").textContent = help;
     if (help) return;
     const targets = calcTargets({ weightLb, heightCm, age, level: value("activity"), ...picked });
-    byId("kcal").textContent = format(targets.kcal);
     byId("why").textContent = explain(targets.kcal);
-    for (const macro of ["protein", "carbs", "fat"]) byId(macro).textContent = `${targets[macro]} g`;
+    for (const name of ["kcal", "protein", "carbs", "fat"]) roll(byId(name), targets[name]);
+    byId("result-status").textContent = `${format(targets.kcal)} kcal a day. Protein ${targets.protein} g, carbs ${targets.carbs} g, fat ${targets.fat} g`;
   };
 
   const swapUnits = () => {
@@ -130,6 +153,25 @@
   for (const id of ["age", "weight", "height", "feet", "inch", "activity"]) byId(id).addEventListener("input", drawTargets);
   byId("swap-units").addEventListener("click", swapUnits);
 
-  drawPlate();
-  drawTargets();
+  drawTargets(); // in case the browser kept someone's earlier answers
+  byId("result-status").textContent = "";
+
+  // ---- Opening and scrolling ----
+  if (still.matches) return;
+  document.documentElement.classList.add("js");
+  roll(byId("kcal-left"), drawPlate(), { from: DAY_GOAL, time: 1200, delay: 400 }); // in step with the ring filling
+
+  const seen = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      seen.unobserve(target);
+      target.classList.add("seen");
+      const numbers = target.id === "result-ok" ? ["kcal", "protein", "carbs", "fat"].map(byId) : target.querySelectorAll("[data-count]");
+      for (const el of numbers) {
+        const text = el.textContent;
+        roll(el, settlesAt.get(el) ?? parseFloat(text.replace(",", "")), { from: 0, time: 900, decimals: text.includes(".") ? 1 : 0 });
+      }
+    }
+  }, { threshold: 0.3 });
+  for (const el of document.querySelectorAll("[data-reveal]")) seen.observe(el);
 })();
