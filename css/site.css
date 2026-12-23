@@ -149,7 +149,8 @@ h2{font-size:clamp(min(2.25rem,11.25vw),4.2vw,3.5rem);line-height:1.05;letter-sp
 .macros b{font-weight:500;color:var(--text)}
 
 /* Running costs, set out like the label on a food packet */
-.costs{scroll-margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:56px 80px;align-items:center;padding-bottom:128px}
+.costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:56px 80px;align-items:center;padding-top:56px;padding-bottom:104px}
+.costs h1{font-size:clamp(min(2.75rem,13.75vw),5.4vw,4rem);line-height:1.05;letter-spacing:-.03em}
 .costs-text{display:flex;flex-direction:column;gap:24px;min-width:0}
 .costs-text .muted{max-width:36em}
 .label{width:100%;padding:0 24px 8px;border-radius:0 0 4px 4px;background:var(--text);color:var(--ink);border-spacing:0}
@@ -179,6 +180,7 @@ details p{padding:0 48px 24px 0;color:var(--text-2)}
 .soon{font-size:1.125rem;color:var(--lime)}
 .footer-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-bottom:40px;font-size:0.875rem;color:var(--text-2)}
 .footer-links{display:flex;flex-wrap:wrap;gap:12px 24px}
+.footer-links a{padding:12px 0;margin:-12px 0}
 
 .footer-small{padding-top:40px}
 
