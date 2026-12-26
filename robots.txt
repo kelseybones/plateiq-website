@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kelseybones.github.io/plateiq-website/sitemap.xml
+Sitemap: https://plateiq.asteriskcollective.co.uk/sitemap.xml
