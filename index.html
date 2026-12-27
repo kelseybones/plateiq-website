@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=15a4fc86">
+<link rel="stylesheet" href="css/site.css?v=29e6f3c3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +39,7 @@
   }
 }
 </script>
-<script src="js/site.js?v=4a368471" defer></script>
+<script src="js/site.js?v=87ace537" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
@@ -62,8 +62,18 @@ PlateIQ
 <div class="hero-text">
 <h1>See what’s left on your plate</h1>
 <p>PlateIQ is a calorie and macro tracker for iPhone. Log a meal and the ring fills, so you always know how much of the day you have left.</p>
+<form id="launch" class="launch" action="mailto:plateiq@asteriskcollective.co.uk" method="post" enctype="text/plain" novalidate>
+<label for="launch-email">Get an email when it launches</label>
+<div class="launch-row">
+<input id="launch-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="launch-error launch-note" required>
+<button class="button" type="submit">Tell me</button>
+</div>
+<p id="launch-error" class="launch-error" role="alert"></p>
+<p id="launch-note" class="launch-note">We’ll send one email when PlateIQ is on the UK App Store, then delete your address. <a href="privacy/">Privacy policy</a></p>
+</form>
+<p id="launch-done" class="launch-done" role="status" tabindex="-1"></p>
 <div class="hero-actions">
-<a class="button" href="#targets">Work out my targets</a>
+<a href="#targets">Work out my targets</a>
 <span>Coming soon to the App Store</span>
 </div>
 </div>
@@ -269,7 +279,7 @@ PlateIQ
 <div>
 <details>
 <summary>When can I get it?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ababaf" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
-<p>PlateIQ is coming soon to the App Store. It’s made for iPhone.</p>
+<p>PlateIQ is coming soon to the App Store. It’s made for iPhone. <a href="#launch">Get an email when it launches</a></p>
 </details>
 <details>
 <summary>How much does it cost?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ababaf" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -299,7 +309,7 @@ PlateIQ
 <footer class="site-footer">
 <div class="wrap footer-top">
 <p class="slogan">Track smarter.<br>Perform better.</p>
-<p class="soon">Coming soon to the App Store</p>
+<p class="soon">Coming soon to the App Store<br><a href="#launch">Get an email when it launches</a></p>
 </div>
 <div class="wrap footer-end">
 <span>© 2026 Asterisk Collective</span>

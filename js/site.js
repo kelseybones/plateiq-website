@@ -1,4 +1,4 @@
-// The plate at the top of the page, and the target calculator.
+// The plate at the top of the page, the launch list and the target calculator.
 (() => {
   const format = (n) => n.toLocaleString("en-GB");
   const byId = (id) => document.getElementById(id);
@@ -56,6 +56,53 @@
       byId("plate-status").textContent = `${format(left)} kcal left`;
     });
   }
+
+  // ---- Launch list ----
+  // This key is meant to be public. All it can do here is add an address: the list can't be read with it.
+  const LIST_URL = "https://mrqwmajlgyeutlqlnscn.supabase.co/rest/v1/rpc/join_launch_list";
+  const LIST_KEY = "sb_publishable_2C6cO3sdMbjHcuhkJcvJhA_piHXXfnH";
+  const launch = byId("launch");
+  const email = byId("launch-email");
+  const send = launch.querySelector("button");
+  let sending = false;
+
+  const refuse = (text, wrongEmail) => {
+    byId("launch-error").textContent = text;
+    email.setAttribute("aria-invalid", wrongEmail);
+    if (wrongEmail) email.focus();
+  };
+
+  launch.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const address = email.value.trim();
+    if (!/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(address)) {
+      return refuse(address ? "Check your email address. It should look like you@example.com" : "Enter your email address", true);
+    }
+    refuse("", false);
+    sending = true;
+    send.setAttribute("aria-disabled", "true");
+    send.textContent = "Sending";
+    try {
+      const reply = await fetch(LIST_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: LIST_KEY },
+        body: JSON.stringify({ email: address }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!reply.ok) throw new Error(reply.status);
+      launch.hidden = true;
+      const done = byId("launch-done");
+      done.textContent = `You’re on the list. We’ll email ${address} when PlateIQ launches.`;
+      done.focus();
+    } catch {
+      refuse("That didn’t work. Check your connection and try again in a few minutes.", false);
+    } finally {
+      sending = false;
+      send.removeAttribute("aria-disabled");
+      send.textContent = "Tell me";
+    }
+  });
 
   // ---- Target calculator ----
   // Same sum as calcTargets in the PlateIQ app (src/onboarding.jsx). If one changes, change the other.
