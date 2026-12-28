@@ -93,7 +93,7 @@
       if (!reply.ok) throw new Error(reply.status);
       launch.hidden = true;
       const done = byId("launch-done");
-      done.textContent = `You’re on the list. We’ll email ${address} when PlateIQ launches.`;
+      done.textContent = `You’re on the list. We’ll send ${address} an email to say so, and another when PlateIQ launches.`;
       done.focus();
     } catch {
       refuse("That didn’t work. Check your connection and try again in a few minutes.", false);
